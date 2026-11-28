@@ -1,0 +1,19 @@
+# Copy to .github/workflows/ in your repo, and review.py to .github/scripts/.
+# Add a repository secret TADLY_API_KEY (one key per repo or pipeline makes usage easy to track).
+name: tadly-review
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Review the diff
+        env:
+          TADLY_API_KEY: ${{ secrets.TADLY_API_KEY }}
+        run: |
+          git diff origin/${{ github.base_ref }}...HEAD | python3 .github/scripts/review.py >> "$GITHUB_STEP_SUMMARY"

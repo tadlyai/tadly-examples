@@ -1,0 +1,10 @@
+# Copy into ~/.codex/config.toml, then run `codex`.
+# Needs: export TADLY_API_KEY=<your key>
+model = "qwen3.5"
+model_provider = "tadly"
+
+[model_providers.tadly]
+name = "Tadly"
+base_url = "https://api.tadly.dev/v1"
+env_key = "TADLY_API_KEY"
+wire_api = "responses"
