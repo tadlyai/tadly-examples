@@ -1,4 +1,4 @@
-# Tadly endpoint examples
+# tadly endpoint examples
 
 Use these examples with a supported Hugging Face model deployed on your dedicated GPU endpoint.
 The smoke check uses the endpoint URL, API key, and model ID shown for that endpoint.
