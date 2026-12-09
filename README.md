@@ -14,6 +14,7 @@ https://tadly.dev/dashboard/api-keys.
 | [`python/`](python/openai_sdk.py) | Chat and a tool call through the OpenAI Python SDK |
 | [`curl/`](curl/chat.sh) | One request with curl |
 | [`github-actions/`](github-actions) | A pull-request review job for CI |
+| [`endpoint-smoke/`](endpoint-smoke) | A smoke test for an OpenAI-compatible endpoint, awake or asleep |
 | [`benchmark/`](benchmark) | The script and raw results behind our published numbers |
 
 For OpenClaw, use the provider plugin at

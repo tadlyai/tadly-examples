@@ -1,0 +1,25 @@
+# Copy to .github/workflows/ and smoke.py to .github/scripts/ in your repo.
+# Repository secrets: ENDPOINT_API_KEY. Repository variable: ENDPOINT_URL (ends in /v1).
+name: endpoint-smoke
+on:
+  workflow_dispatch:
+    inputs:
+      wake_timeout:
+        description: Seconds to keep trying while the endpoint wakes
+        default: "300"
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke-test the endpoint
+        env:
+          ENDPOINT_API_KEY: ${{ secrets.ENDPOINT_API_KEY }}
+          ENDPOINT_URL: ${{ vars.ENDPOINT_URL }}
+          WAKE_TIMEOUT: ${{ inputs.wake_timeout || '300' }}
+        run: python3 .github/scripts/smoke.py
