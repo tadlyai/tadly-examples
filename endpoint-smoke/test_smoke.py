@@ -47,6 +47,7 @@ def awake(path, auth, n):
 class Smoke(unittest.TestCase):
     def go(self, behaviour, **kw):
         srv, url = serve(behaviour)
+        self.addCleanup(srv.server_close)
         self.addCleanup(srv.shutdown)
         args = dict(model=None, wake_timeout=5, request_timeout=2, interval=0.05)
         args.update(kw)
@@ -80,6 +81,7 @@ class Smoke(unittest.TestCase):
 
     def test_key_is_redacted_in_output(self):
         srv, url = serve(lambda p, a, n: (500, {"echo": KEY}))
+        self.addCleanup(srv.server_close)
         self.addCleanup(srv.shutdown)
         out, err = io.StringIO(), io.StringIO()
         env = {"ENDPOINT_API_KEY": KEY}

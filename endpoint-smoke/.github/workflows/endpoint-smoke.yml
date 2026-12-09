@@ -7,8 +7,9 @@ on:
       wake_timeout:
         description: Seconds to keep trying while the endpoint wakes
         default: "300"
-  schedule:
-    - cron: "17 6 * * *"
+      request_timeout:
+        description: Seconds allowed for each endpoint request
+        default: "60"
 permissions:
   contents: read
 jobs:
@@ -22,4 +23,5 @@ jobs:
           ENDPOINT_API_KEY: ${{ secrets.ENDPOINT_API_KEY }}
           ENDPOINT_URL: ${{ vars.ENDPOINT_URL }}
           WAKE_TIMEOUT: ${{ inputs.wake_timeout || '300' }}
+          REQUEST_TIMEOUT: ${{ inputs.request_timeout || '60' }}
         run: python3 .github/scripts/smoke.py
